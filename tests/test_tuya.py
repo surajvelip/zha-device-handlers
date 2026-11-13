@@ -313,6 +313,65 @@ def test_ts0121_signature(assert_signature_matches_quirk):
     assert_signature_matches_quirk(zhaquirks.tuya.ts0121_plug.Plug, signature)
 
 
+def test_ts011f_pl5v1yyy_signature(assert_signature_matches_quirk):
+    """Test _TZ3210_pl5v1yyy TS011F remote signature is matched to its quirk."""
+    signature = {
+        "endpoints": {
+            "1": {
+                "profile_id": 260,
+                "device_type": "0x010a",
+                "in_clusters": [
+                    "0x0000",
+                    "0x0003",
+                    "0x0004",
+                    "0x0005",
+                    "0x0006",
+                    "0x0702",
+                    "0x0b04",
+                    "0xe000",
+                    "0xe001",
+                ],
+                "out_clusters": ["0x000a", "0x0019"],
+            },
+            "2": {
+                "profile_id": 260,
+                "device_type": "0x010a",
+                "in_clusters": ["0x0004", "0x0005", "0x0006", "0xe001"],
+                "out_clusters": [],
+            },
+            "3": {
+                "profile_id": 260,
+                "device_type": "0x010a",
+                "in_clusters": ["0x0004", "0x0005", "0x0006", "0xe001"],
+                "out_clusters": [],
+            },
+            "4": {
+                "profile_id": 260,
+                "device_type": "0x010a",
+                "in_clusters": ["0x0004", "0x0005", "0x0006", "0xe001"],
+                "out_clusters": [],
+            },
+            "5": {
+                "profile_id": 260,
+                "device_type": "0x010a",
+                "in_clusters": ["0x0004", "0x0005", "0x0006", "0xe001"],
+                "out_clusters": [],
+            },
+            "242": {
+                "profile_id": 41440,
+                "device_type": "0x0061",
+                "in_clusters": [],
+                "out_clusters": ["0x0021"],
+            },
+        },
+        "manufacturer": "_TZ3210_pl5v1yyy",
+        "model": "TS011F",
+    }
+    assert_signature_matches_quirk(
+        zhaquirks.tuya.ts011f_plug.Plug_4AC_4USB_Metering, signature
+    )
+
+
 async def test_tuya_data_conversion():
     """Test tuya conversion from Data to ztype and reverse."""
     assert t.uint32_t(Data([4, 0, 0, 1, 39])) == 295
