@@ -32,6 +32,7 @@ from zhaquirks.const import (
 from zhaquirks.legacy import CustomDevice, get_device
 from zhaquirks.tuya import Data, TuyaManufClusterAttributes, TuyaNewManufCluster
 import zhaquirks.tuya.sm0202_motion
+import zhaquirks.tuya.ts000x
 import zhaquirks.tuya.ts0021
 import zhaquirks.tuya.ts0041
 import zhaquirks.tuya.ts0042
@@ -311,6 +312,61 @@ def test_ts0121_signature(assert_signature_matches_quirk):
         "class": "zhaquirks.tuya.ts0121_plug.Plug",
     }
     assert_signature_matches_quirk(zhaquirks.tuya.ts0121_plug.Plug, signature)
+
+
+def test_ts0003_tz3210_signature(assert_signature_matches_quirk):
+    """Test _TZ3210_n0wbkysi TS0003 remote signature is matched to its quirk."""
+    signature = {
+        "endpoints": {
+            "1": {
+                "profile_id": 260,
+                "device_type": "0x0000",
+                "in_clusters": [
+                    "0x0000",
+                    "0x0003",
+                    "0x0004",
+                    "0x0005",
+                    "0x0006",
+                    "0xe000",
+                    "0xe001",
+                ],
+                "out_clusters": ["0x000a", "0x0019"],
+            },
+            "2": {
+                "profile_id": 260,
+                "device_type": "0x0000",
+                "in_clusters": [
+                    "0x0004",
+                    "0x0005",
+                    "0x0006",
+                    "0xe000",
+                    "0xe001",
+                ],
+                "out_clusters": [],
+            },
+            "3": {
+                "profile_id": 260,
+                "device_type": "0x0000",
+                "in_clusters": [
+                    "0x0004",
+                    "0x0005",
+                    "0x0006",
+                    "0xe000",
+                    "0xe001",
+                ],
+                "out_clusters": [],
+            },
+            "242": {
+                "profile_id": 41440,
+                "device_type": "0x0061",
+                "in_clusters": [],
+                "out_clusters": ["0x0021"],
+            },
+        },
+        "manufacturer": "_TZ3210_n0wbkysi",
+        "model": "TS0003",
+    }
+    assert_signature_matches_quirk(zhaquirks.tuya.ts000x.Switch_3G_GPP_Var3, signature)
 
 
 async def test_tuya_data_conversion():
